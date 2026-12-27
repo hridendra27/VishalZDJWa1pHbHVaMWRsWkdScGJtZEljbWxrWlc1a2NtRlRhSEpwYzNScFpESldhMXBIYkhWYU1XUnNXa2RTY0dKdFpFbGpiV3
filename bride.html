@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11100f">
+<title>The Bridal Story | A 3D Cinematic Album</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Italiana&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0c0a;--panel:#181512;--panel2:#221d17;
+  --gold:#c9a66f;--gold2:#e8d0a4;--cream:#f5eee2;--muted:#a99d8b;--line:#c9a66f38;
+  --paper:#f4ece0;--paper-dark:#e3d6c1;--ink:#3e2f20;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:1px solid var(--gold2);outline-offset:4px}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:100;background:#0b0a09;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s ease}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-box{text-align:center;animation:rise 1s both}
+.intro-star{color:var(--gold);font-size:34px;animation:glow 2s infinite}
+.intro-title{font:clamp(32px,6vw,60px) Italiana,serif;letter-spacing:.15em;margin:15px 0}
+.intro-rule{height:1px;width:0;margin:18px auto;background:var(--gold);animation:grow 1.2s .3s forwards}
+.intro-sub{font-size:9px;letter-spacing:.35em;color:var(--muted);text-transform:uppercase}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:150px}}
+@keyframes glow{50%{opacity:.45;transform:scale(.9)}}
+
+#dust{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4}
+
+/* HEADER & TABS */
+header{height:72px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,58px);background:#0e0c0ae6;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.logo{font:22px Italiana,serif;letter-spacing:.16em;white-space:nowrap}
+.logo span{color:var(--gold)}
+.header-note{font-size:8px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+
+.tabs-wrap{position:sticky;top:72px;z-index:29;background:#14120fe8;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:0 clamp(10px,3vw,40px)}
+.tabs{display:flex;justify-content:center;gap:clamp(0px,2vw,26px);max-width:1100px;margin:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:0 0 auto;border:0;background:none;padding:18px clamp(12px,2vw,24px);font-size:9px;letter-spacing:.2em;color:#9c9180;cursor:pointer;transition:color .25s}
+.tab:after{content:"";position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--gold);transition:width .3s,left .3s}
+.tab:hover,.tab.active{color:var(--gold2)}
+.tab.active:after{left:15%;width:70%}
+
+main{position:relative;z-index:2;min-height:calc(100vh - 120px)}
+.view{display:none;min-height:calc(100vh - 120px);animation:viewIn .55s ease both}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.kicker{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:Italiana,Georgia,serif;font-weight:400}
+
+/* HOME */
+.home{min-height:calc(100vh - 120px);position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4a3625,#1f1812 48%,#0e0c0a 78%)}
+.home-bg{position:absolute;inset:0;background-position:center 35%;background-size:cover;opacity:0;filter:brightness(.36) saturate(.72);transform:scale(1.08);transition:opacity 1.4s,transform 8s}
+.home-bg.loaded{opacity:.68;transform:scale(1)}
+.home-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0e0c0aa0,transparent 35%,#0e0c0a88 75%,#0e0c0a),linear-gradient(90deg,#0e0c0a66,transparent,#0e0c0a66)}
+.home-content{position:relative;z-index:2;padding:80px 20px;max-width:980px}
+.home h1{font-size:clamp(64px,12vw,148px);line-height:.82;letter-spacing:-.04em;margin:28px 0}
+.home h1 em{display:block;font:italic 300 clamp(24px,4vw,46px) Cormorant Garamond,serif;letter-spacing:.12em;margin-top:24px;color:#e6d5b8}
+.home-rule{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto;animation:grow 1.5s .6s forwards}
+.home-copy{font:italic 23px Cormorant Garamond,serif;color:#e1d4c2}
+.home-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.home-cta{border:1px solid #c9a66f99;background:#17130f99;padding:14px 24px;color:var(--gold2);font-size:9px;letter-spacing:.22em;cursor:pointer;transition:.3s;text-transform:uppercase}
+.home-cta:hover,.home-cta.primary{background:var(--gold);color:#17120c}
+.home-cta.primary:hover{background:var(--gold2)}
+.home-bottom{position:absolute;bottom:24px;left:0;right:0;font-size:8px;letter-spacing:.25em;color:#b6a58c}
+
+/* COMMON SECTION */
+.section-head{text-align:center;padding:56px 20px 28px}
+.section-head h2{font-size:clamp(40px,6.5vw,74px);margin:12px 0 8px}
+.section-head p{font-size:9px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.inner{max-width:1500px;margin:auto;padding:0 clamp(12px,4vw,54px) 90px}
+
+/* GALLERY MODE SWITCHER */
+.mode-switch{display:inline-flex;border:1px solid var(--line);background:#15120e;margin-top:18px;padding:4px;gap:4px}
+.mode-btn{border:0;background:transparent;padding:9px 18px;font-size:9px;letter-spacing:.18em;color:var(--muted);cursor:pointer;transition:.25s}
+.mode-btn.active{background:var(--gold);color:#16110b}
+
+/* GALLERY GRID */
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.gallery-card{position:relative;grid-column:span 4;aspect-ratio:4/5;border:0;padding:0;background:#292219;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.gallery-card.seen{opacity:1;transform:none}
+.gallery-card:nth-child(7n+2),.gallery-card:nth-child(7n+5){grid-column:span 5}
+.gallery-card:nth-child(7n+3),.gallery-card:nth-child(7n+6){grid-column:span 3}
+.gallery-card img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.86) saturate(.84);transition:transform .9s,filter .7s}
+.gallery-card:hover img{transform:scale(1.06);filter:brightness(1) saturate(1)}
+.gallery-card:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#100d0acc)}
+.gallery-card span{position:absolute;z-index:1;bottom:14px;left:16px;font:italic 16px Cormorant Garamond,serif;color:#fff}
+
+/* 3D COVERFLOW CAROUSEL */
+.coverflow-wrap{display:none;position:relative;max-width:1300px;margin:20px auto 0;padding:10px 0 40px;overflow:hidden}
+.coverflow-wrap.active{display:block}
+.coverflow-stage{position:relative;height:clamp(340px,54vh,520px);perspective:1400px;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.cf-item{position:absolute;width:clamp(220px,30vw,360px);height:clamp(300px,46vh,460px);background:#1b1611;border:1px solid #c9a66f66;box-shadow:0 28px 65px #000c;overflow:hidden;cursor:pointer;transition:transform .65s cubic-bezier(.22,.8,.28,1),opacity .65s ease,filter .65s ease;user-select:none}
+.cf-item img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cf-item .cf-cap{position:absolute;inset:auto 0 0;padding:24px 16px 14px;background:linear-gradient(transparent,#0a0806e8);font:italic 17px Cormorant Garamond,serif;color:var(--gold2);text-align:center}
+.cf-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
+.cf-count{font-size:9px;letter-spacing:.25em;color:var(--gold2);min-width:90px;text-align:center}
+
+/* 3D OPEN-BOOK STORYBOOK */
+.book-view{min-height:calc(100vh - 120px);background:radial-gradient(ellipse at 50% 42%,#35281c,#15110d 62%,#0c0a08 100%);padding-bottom:70px;overflow:hidden}
+.book-stage{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);padding:12px 14px 0;perspective:2400px}
+.book-cover{
+  position:relative;
+  width:min(980px,84vw);
+  height:clamp(360px,60vh,610px);
+  padding:14px 18px;
+  border-radius:6px;
+  background:linear-gradient(135deg,#4f361e 0%,#b89154 14%,#2d1e12 46%,#24180f 50%,#2d1e12 54%,#b89154 86%,#4f361e 100%);
+  box-shadow:0 40px 95px #000d,0 12px 30px #000a,inset 0 0 0 1px #f0d7a255;
+  transform:rotateX(7deg);
+  transform-style:preserve-3d;
+  transition:transform .5s ease;
+}
+.book-cover:hover{transform:rotateX(3deg)}
+.book-pages-stack{position:relative;width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:2px;box-shadow:inset 0 0 28px #8c6b3d33}
+.book-spine{position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(30,20,10,.26) 44%,rgba(15,10,5,.48) 50%,rgba(30,20,10,.22) 56%,transparent);pointer-events:none;z-index:10}
+.page-half{position:relative;height:100%;padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;background:linear-gradient(90deg,#efe5d6,#f7f0e4);overflow:hidden}
+.page-half.left{border-right:1px solid #d5c5ab;background:linear-gradient(90deg,#e8dcc9,#f7f0e4 12%,#f4ecdf 88%,#dfd0b8)}
+.page-half.right{border-left:1px solid #d5c5ab;background:linear-gradient(90deg,#dfd0b8,#f4ecdf 12%,#f7f0e4 88%,#e8dcc9)}
+.page-photo-frame{flex:1;min-height:0;background:#d6c6ad;border:1px solid #c9b595;padding:6px;box-shadow:inset 0 0 14px #00000018;display:grid;place-items:center;overflow:hidden}
+.page-photo-frame img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform .4s ease}
+.page-photo-frame img:hover{transform:scale(1.02)}
+.page-meta{display:flex;justify-content:space-between;align-items:center;padding-top:10px;font-size:8px;letter-spacing:.2em;color:#7a6244;text-transform:uppercase}
+
+/* Animated 3D Flip Sheet */
+.flip-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:20;pointer-events:none;display:none}
+.flip-leaf.active{display:block}
+.flip-leaf.next{left:50%;transform-origin:left center;animation:flipNext .72s cubic-bezier(.34,.08,.24,1) forwards}
+.flip-leaf.prev{left:0;transform-origin:right center;animation:flipPrev .72s cubic-bezier(.34,.08,.24,1) forwards}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--paper);padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;box-shadow:0 12px 40px #0005}
+.flip-face.back{transform:rotateY(180deg);background:#ede2d1}
+@keyframes flipNext{0%{transform:rotateY(0deg)}100%{transform:rotateY(-180deg)}}
+@keyframes flipPrev{0%{transform:rotateY(0deg)}100%{transform:rotateY(180deg)}}
+
+.round-arrow{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:1px solid #c9a66f88;background:#1b1712;color:var(--gold2);font:30px Cormorant Garamond,serif;cursor:pointer;transition:.25s;display:grid;place-items:center}
+.round-arrow:hover{background:var(--gold);color:#17120c;transform:scale(1.06)}
+.book-caption{text-align:center;font:italic 22px Cormorant Garamond,serif;color:#e0cda9;margin:26px 0 18px}
+.book-controls{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.text-btn{border:0;background:none;color:var(--gold2);font-size:9px;letter-spacing:.2em;cursor:pointer;padding:10px}
+.text-btn:hover{color:#fff}
+.progress{width:min(260px,42vw);height:2px;background:#5d4c38}
+.progress i{display:block;width:0;height:100%;background:var(--gold);transition:width .35s}
+
+/* SLIDESHOW */
+.slideshow{min-height:calc(100vh - 120px);background:#090807;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px}
+.slide-frame{position:relative;width:min(100%,1200px);height:min(66vh,740px);display:grid;place-items:center}
+.slide-frame img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 25px 90px #000a;animation:slideReveal .9s both}
+@keyframes slideReveal{from{opacity:0;transform:scale(1.025);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.slide-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:25px;flex-wrap:wrap}
+.slide-label{font-size:9px;letter-spacing:.2em;color:var(--muted);min-width:100px;text-align:center}
+.play-btn{border:1px solid #c9a66f99;background:#19140e;color:var(--gold2);padding:12px 24px;font-size:9px;letter-spacing:.2em;cursor:pointer;transition:.25s}
+.play-btn:hover{background:var(--gold);color:#17120c}
+.slide-caption{font:italic 20px Cormorant Garamond,serif;color:#d7c4a6;margin-top:15px}
+
+/* MOMENTS */
+.moments-wrap{max-width:1150px;margin:auto;padding:0 22px 100px}
+.moment-feature{min-height:60vh;display:grid;grid-template-columns:1.15fr .85fr;background:#1a1713;border:1px solid var(--line);margin:20px 0 25px}
+.moment-photo{min-height:400px;background:#282118;overflow:hidden}
+.moment-photo img{width:100%;height:100%;object-fit:cover;display:block;min-height:400px;max-height:680px;cursor:zoom-in}
+.moment-text{display:flex;flex-direction:column;justify-content:center;padding:clamp(25px,5vw,65px)}
+.moment-no{font-size:9px;letter-spacing:.3em;color:var(--gold)}
+.moment-text h3{font-size:clamp(36px,5vw,58px);line-height:.95;margin:22px 0}
+.moment-text p{font:italic 21px/1.5 Cormorant Garamond,serif;color:#bfb19e}
+.moment-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.moment-thumb{aspect-ratio:4/3;padding:0;border:2px solid transparent;background:#251f18;overflow:hidden;cursor:pointer;transition:border-color .25s}
+.moment-thumb.active{border-color:var(--gold)}
+.moment-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.moment-thumb:hover img{transform:scale(1.06)}
+
+/* LIGHTBOX + FOOTER */
+#lightbox{position:fixed;inset:0;z-index:70;background:#070605f5;display:none;align-items:center;justify-content:center;padding:55px 65px}
+#lightbox.open{display:flex;animation:viewIn .25s}
+#lightbox img{max-width:100%;max-height:88vh;object-fit:contain;box-shadow:0 20px 90px #000}
+.lb-btn{position:absolute;width:44px;height:44px;border:1px solid #c9a66f88;border-radius:50%;background:#19140e;color:var(--cream);font:27px Cormorant Garamond,serif;cursor:pointer;display:grid;place-items:center}
+.lb-btn:hover{background:var(--gold);color:#14100b}
+.lb-close{top:20px;right:22px}.lb-prev{left:18px}.lb-next{right:18px}
+#lb-count{position:absolute;bottom:18px;font-size:9px;letter-spacing:.25em;color:var(--gold2)}
+footer{position:relative;z-index:2;border-top:1px solid var(--line);text-align:center;padding:26px 15px;color:#827665;font-size:8px;letter-spacing:.25em}
+#status{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.1em;padding:20px}
+[hidden]{display:none!important}
+
+/* MOBILE */
+@media(max-width:760px){
+  header{height:62px}.tabs-wrap{top:62px}.logo{font-size:18px}.header-note{display:none}
+  .tab{padding:15px 12px;font-size:8px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .gallery-card,.gallery-card:nth-child(n){grid-column:span 1;aspect-ratio:3/4}
+  .gallery-card:nth-child(5n+1){grid-column:span 2;aspect-ratio:16/10}
+  .book-cover{width:calc(100vw - 32px);height:clamp(280px,48vh,420px);padding:8px 10px}
+  .book-stage{flex-direction:column;gap:14px}
+  .book-nav-mobile{display:none}
+  .moment-feature{grid-template-columns:1fr}
+  .moment-photo,.moment-photo img{min-height:280px;max-height:52vh}
+  .moment-strip{grid-template-columns:repeat(2,1fr)}
+  #lightbox{padding:50px 12px 42px}.lb-btn{width:38px;height:38px}.lb-prev{left:6px}.lb-next{right:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="intro-box">
+    <div class="intro-star">✦</div>
+    <div class="intro-title">The Bridal Story</div>
+    <div class="intro-rule"></div>
+    <div class="intro-sub">A 3D cinematic collection of memories</div>
+  </div>
+</div>
+
+<canvas id="dust"></canvas>
+
+<header>
+  <div class="logo">THE <span>BRIDAL</span> STORY</div>
+  <div class="header-note">A timeless 3D collection · ✦</div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" aria-label="Album sections">
+    <button class="tab active" data-view="home">01&nbsp; HOME</button>
+    <button class="tab" data-view="storybook">02&nbsp; 3D ALBUM</button>
+    <button class="tab" data-view="gallery">03&nbsp; GALLERY</button>
+    <button class="tab" data-view="slideshow">04&nbsp; SLIDESHOW</button>
+    <button class="tab" data-view="moments">05&nbsp; OUR MOMENTS</button>
+  </nav>
+</div>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="view active home">
+    <div class="home-bg" id="homeBg"></div>
+    <div class="home-shade"></div>
+    <div class="home-content">
+      <div class="kicker">A celebration of beauty &amp; grace</div>
+      <h1>Her Story<em>in a thousand beautiful moments</em></h1>
+      <div class="home-rule"></div>
+      <div class="home-copy">Some moments become memories. Some become forever.</div>
+      <div class="home-actions">
+        <button class="home-cta primary" onclick="showView('storybook')">OPEN 3D ALBUM&nbsp; ✦</button>
+        <button class="home-cta" onclick="showView('gallery')">EXPLORE GALLERY&nbsp; ↗</button>
+      </div>
+    </div>
+    <div class="home-bottom">A COLLECTION OF LOVE · BEAUTY · MEMORIES</div>
+  </section>
+
+  <!-- 3D OPEN-BOOK ALBUM -->
+  <section id="storybook" class="view book-view">
+    <div class="section-head">
+      <div class="kicker">Turn the pages</div>
+      <h2>The 3D Bridal Album</h2>
+      <p>Click arrows or use keyboard keys · Click any photo to zoom</p>
+    </div>
+
+    <div class="book-stage">
+      <button class="round-arrow book-nav-mobile" onclick="bookMove(-1)" aria-label="Previous spread">‹</button>
+
+      <div class="book-cover" id="bookCover">
+        <div class="book-pages-stack">
+          <div class="book-spine"></div>
+
+          <!-- Left Page -->
+          <div class="page-half left">
+            <div class="page-photo-frame">
+              <img id="bookImgLeft" alt="Bridal album left page" onclick="openLightbox(spreadIndex * 2)">
+            </div>
+            <div class="page-meta">
+              <span>THE BRIDAL STORY</span>
+              <span id="bookPageLeftNo">PAGE 01</span>
+            </div>
+          </div>
+
+          <!-- Right Page -->
+          <div class="page-half right">
+            <div class="page-photo-frame">
+              <img id="bookImgRight" alt="Bridal album right page" onclick="openLightbox(spreadIndex * 2 + 1)">
+            </div>
+            <div class="page-meta">
+              <span id="bookPageRightNo">PAGE 02</span>
+              <span id="bookTotalLabel">OF 02</span>
+            </div>
+          </div>
+
+          <!-- Animated 3D Flipping Leaf -->
+          <div class="flip-leaf" id="flipLeaf">
+            <div class="flip-face front">
+              <div class="page-photo-frame"><img id="flipFrontImg" alt=""></div>
+              <div class="page-meta"><span>THE BRIDAL STORY</span><span>TURNING…</span></div>
+            </div>
+            <div class="flip-face back">
+              <div class="page-photo-frame"><img id="flipBackImg" alt=""></div>
+              <div class="page-meta"><span>MEMORY</span><span>✦</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="round-arrow book-nav-mobile" onclick="bookMove(1)" aria-label="Next spread">›</button>
+    </div>
+
+    <div class="book-caption" id="bookCaption">A moment to remember</div>
+    <div class="book-controls">
+      <button class="text-btn" onclick="bookMove(-1)">← PREVIOUS PAGE</button>
+      <div class="progress"><i id="bookProgress"></i></div>
+      <button class="text-btn" onclick="bookMove(1)">NEXT PAGE →</button>
+    </div>
+  </section>
+
+  <!-- GALLERY (MASONRY + 3D COVERFLOW) -->
+  <section id="gallery" class="view">
+    <div class="section-head">
+      <div class="kicker">The collection</div>
+      <h2>Beautifully, Her.</h2>
+      <p>Every photograph holds a memory</p>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btnCoverflow" onclick="setGalleryMode('coverflow')">3D COVERFLOW</button>
+        <button class="mode-btn" id="btnGrid" onclick="setGalleryMode('grid')">MASONRY GRID</button>
+      </div>
+    </div>
+
+    <div class="inner">
+      <!-- 3D Coverflow -->
+      <div id="coverflowWrap" class="coverflow-wrap active">
+        <div class="coverflow-stage" id="coverflowStage"></div>
+        <div class="cf-controls">
+          <button class="round-arrow" onclick="cfMove(-1)" aria-label="Previous photo">‹</button>
+          <div class="cf-count" id="cfCount">01 / 01</div>
+          <button class="round-arrow" onclick="cfMove(1)" aria-label="Next photo">›</button>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div id="galleryGrid" class="gallery-grid" hidden></div>
+    </div>
+  </section>
+
+  <!-- SLIDESHOW -->
+  <section id="slideshow" class="view slideshow">
+    <div class="kicker">A moving portrait of memories</div>
+    <div class="slide-frame"><img id="slideImg" alt="Cinematic slideshow image"></div>
+    <div class="slide-caption" id="slideCaption">A moment to remember</div>
+    <div class="slide-controls">
+      <button class="round-arrow" onclick="slideMove(-1)" aria-label="Previous slide">‹</button>
+      <button class="play-btn" id="playBtn" onclick="togglePlay()">▶ &nbsp; PLAY SLIDESHOW</button>
+      <button class="round-arrow" onclick="slideMove(1)" aria-label="Next slide">›</button>
+      <div class="slide-label" id="slideCount">01 / 01</div>
+    </div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section id="moments" class="view">
+    <div class="section-head">
+      <div class="kicker">A few favourites</div>
+      <h2>Our Moments</h2>
+      <p>Little details · Lasting memories</p>
+    </div>
+    <div class="moments-wrap">
+      <div class="moment-feature">
+        <div class="moment-photo"><img id="momentImg" alt="Featured bridal memory"></div>
+        <div class="moment-text">
+          <div class="moment-no" id="momentNo">MOMENT 01</div>
+          <h3 id="momentTitle">A beautiful beginning.</h3>
+          <p id="momentDesc">A photograph to hold close, a memory to keep forever.</p>
+        </div>
+      </div>
+      <div class="moment-strip" id="momentStrip"></div>
+    </div>
+  </section>
+</main>
+
+<div id="status">Discovering photographs from the public repository…</div>
+<footer>THE BRIDAL STORY &nbsp; ✦ &nbsp; MADE OF MEMORIES</footer>
+
+<div id="lightbox">
+  <button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" onclick="lightboxMove(-1)" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="Full-size bridal photograph">
+  <button class="lb-btn lb-next" onclick="lightboxMove(1)" aria-label="Next">›</button>
+  <div id="lb-count"></div>
+</div>
+
+<script>
+const OWNER = "hridendra27";
+const REPO = "VishalZDJWa1pHbHVaMWRsWkdScGJtZEljbWxrWlc1a2NtRlRhSEpwYzNScFpESldhMXBIYkhWYU1XUnNXa2RTY0dKdFpFbGpiV3";
+const BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+const imgExt = /\.(jpe?g|png|webp|gif|avif)$/i;
+
+let photos = [], spreadIndex = 0, cfIndex = 0, slideIndex = 0, lbIndex = 0;
+let playTimer = null, moments = [], currentMomentIdx = 0, isFlipping = false;
+const $ = id => document.getElementById(id);
+
+function totalSpreads() { return Math.max(1, Math.ceil(photos.length / 2)); }
+
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "storybook") renderSpread();
+  if (name === "gallery") renderCoverflow();
+  if (name === "slideshow") renderSlide();
+  if (name !== "slideshow") stopPlay();
+  if (name === "moments") renderMoments();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
+
+function setStatus(s) { $("status").textContent = s; }
+function rawUrl(path) { return RAW + path.split("/").map(encodeURIComponent).join("/"); }
+
+function setGalleryMode(mode) {
+  const isCf = mode === "coverflow";
+  $("btnCoverflow").classList.toggle("active", isCf);
+  $("btnGrid").classList.toggle("active", !isCf);
+  $("coverflowWrap").classList.toggle("active", isCf);
+  $("galleryGrid").hidden = isCf;
+  if (isCf) renderCoverflow();
+}
+
+function addGalleryCard(p, i) {
+  const b = document.createElement("button");
+  b.className = "gallery-card";
+  b.type = "button";
+  b.setAttribute("aria-label", `Open photograph ${i + 1}`);
+  const im = document.createElement("img");
+  im.src = p.url;
+  im.alt = `Bridal photograph ${i + 1}`;
+  im.loading = "lazy";
+  im.decoding = "async";
+  const label = document.createElement("span");
+  label.textContent = String(i + 1).padStart(2, "0") + "  ·  HER STORY";
+  b.append(im, label);
+  b.addEventListener("click", () => openLightbox(i));
+  return b;
+}
+
+function revealGallery() {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
+  }), { threshold: 0.05 });
+  document.querySelectorAll(".gallery-card").forEach((el, i) => {
+    el.style.transitionDelay = (i % 8) * 55 + "ms";
+    io.observe(el);
+  });
+}
+
+/* 3D COVERFLOW */
+function buildCoverflow() {
+  const stage = $("coverflowStage");
+  stage.innerHTML = "";
+  photos.forEach((p, i) => {
+    const card = document.createElement("div");
+    card.className = "cf-item";
+    const im = document.createElement("img");
+    im.src = p.url;
+    im.alt = `Bridal photo ${i + 1}`;
+    im.loading = "lazy";
+    const cap = document.createElement("div");
+    cap.className = "cf-cap";
+    cap.textContent = `Memory ${String(i + 1).padStart(2, "0")}`;
+    card.append(im, cap);
+    card.addEventListener("click", () => {
+      if (i === cfIndex) openLightbox(i);
+      else { cfIndex = i; renderCoverflow(); }
+    });
+    stage.appendChild(card);
+  });
+  renderCoverflow();
+}
+
+function renderCoverflow() {
+  const cards = document.querySelectorAll(".cf-item");
+  if (!cards.length) return;
+  cards.forEach((card, i) => {
+    const offset = i - cfIndex;
+    const abs = Math.abs(offset);
+    if (abs > 4) {
+      card.style.opacity = "0";
+      card.style.pointerEvents = "none";
+      card.style.transform = `translateX(${offset > 0 ? 900 : -900}px) scale(.5)`;
+      return;
+    }
+    card.style.pointerEvents = "auto";
+    card.style.opacity = abs === 0 ? "1" : String(Math.max(0.28, 1 - abs * 0.24));
+    card.style.zIndex = String(20 - abs);
+    card.style.filter = abs === 0 ? "brightness(1)" : `brightness(${Math.max(0.45, 0.85 - abs * 0.14)})`;
+    const tx = offset * (window.innerWidth < 760 ? 115 : 210);
+    const tz = -abs * 140;
+    const ry = offset === 0 ? 0 : (offset < 0 ? 40 : -40);
+    const sc = abs === 0 ? 1 : Math.max(0.7, 0.9 - abs * 0.08);
+    card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
+  });
+  $("cfCount").textContent = `${String(cfIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+}
+
+function cfMove(d) {
+  if (!photos.length) return;
+  cfIndex = (cfIndex + d + photos.length) % photos.length;
+  renderCoverflow();
+}
+
+/* Touch swipe for coverflow */
+let cfStartX = 0;
+$("coverflowStage").addEventListener("touchstart", e => { cfStartX = e.touches[0].clientX; }, { passive: true });
+$("coverflowStage").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - cfStartX;
+  if (Math.abs(dx) > 40) cfMove(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+/* 3D OPEN-BOOK STORYBOOK */
+function renderSpread() {
+  if (!photos.length) return;
+  const leftIdx = spreadIndex * 2;
+  const rightIdx = leftIdx + 1;
+  const leftPhoto = photos[leftIdx] || photos[0];
+  const rightPhoto = photos[rightIdx] || photos[leftIdx] || photos[0];
+
+  $("bookImgLeft").src = leftPhoto.url;
+  $("bookImgRight").src = rightPhoto.url;
+  $("bookPageLeftNo").textContent = `PAGE ${String(leftIdx + 1).padStart(2, "0")}`;
+  $("bookPageRightNo").textContent = rightIdx < photos.length ? `PAGE ${String(rightIdx + 1).padStart(2, "0")}` : "THE END";
+  $("bookTotalLabel").textContent = `OF ${String(photos.length).padStart(2, "0")}`;
+  $("bookProgress").style.width = ((spreadIndex + 1) / totalSpreads() * 100) + "%";
+  $("bookCaption").textContent = `Spread ${String(spreadIndex + 1).padStart(2, "0")} of ${String(totalSpreads()).padStart(2, "0")} · A moment to remember`;
+}
+
+function bookMove(d) {
+  if (!photos.length || isFlipping) return;
+  const nextSpread = (spreadIndex + d + totalSpreads()) % totalSpreads();
+  const leaf = $("flipLeaf");
+  isFlipping = true;
+
+  const curLeft = photos[spreadIndex * 2] || photos[0];
+  const curRight = photos[spreadIndex * 2 + 1] || curLeft;
+  const nxtLeft = photos[nextSpread * 2] || photos[0];
+  const nxtRight = photos[nextSpread * 2 + 1] || nxtLeft;
+
+  if (d > 0) {
+    $("flipFrontImg").src = curRight.url;
+    $("flipBackImg").src = nxtLeft.url;
+    leaf.className = "flip-leaf active next";
+  } else {
+    $("flipFrontImg").src = curLeft.url;
+    $("flipBackImg").src = nxtRight.url;
+    leaf.className = "flip-leaf active prev";
+  }
+
+  setTimeout(() => {
+    spreadIndex = nextSpread;
+    renderSpread();
+  }, 340);
+
+  setTimeout(() => {
+    leaf.className = "flip-leaf";
+    isFlipping = false;
+  }, 730);
+}
+
+/* SLIDESHOW */
+function renderSlide() {
+  if (!photos.length) return;
+  const im = $("slideImg");
+  im.style.animation = "none";
+  void im.offsetWidth;
+  im.style.animation = "";
+  im.src = photos[slideIndex].url;
+  $("slideCount").textContent = `${String(slideIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+  $("slideCaption").textContent = `A moment to remember · ${String(slideIndex + 1).padStart(2, "0")}`;
+}
+function slideMove(d) {
+  if (!photos.length) return;
+  slideIndex = (slideIndex + d + photos.length) % photos.length;
+  renderSlide();
+}
+function togglePlay() {
+  if (playTimer) { stopPlay(); return; }
+  $("playBtn").innerHTML = "Ⅱ &nbsp; PAUSE SLIDESHOW";
+  playTimer = setInterval(() => slideMove(1), 3500);
+}
+function stopPlay() {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; }
+  $("playBtn").innerHTML = "▶ &nbsp; PLAY SLIDESHOW";
+}
+
+/* MOMENTS */
+const momentTitles = ["A beautiful beginning.", "Elegance in every detail.", "A moment to cherish.", "Forever in a frame."];
+function renderMoments() {
+  if (!moments.length) return;
+  const m = moments[currentMomentIdx];
+  $("momentImg").src = m.url;
+  $("momentImg").onclick = () => openLightbox(photos.indexOf(m));
+  $("momentNo").textContent = `MOMENT ${String(currentMomentIdx + 1).padStart(2, "0")}`;
+  $("momentTitle").textContent = momentTitles[currentMomentIdx % momentTitles.length];
+  $("momentDesc").textContent = "A photograph to hold close, a memory to keep forever.";
+
+  const strip = $("momentStrip");
+  if (!strip.childElementCount) {
+    moments.forEach((item, i) => {
+      const b = document.createElement("button");
+      b.className = "moment-thumb" + (i === currentMomentIdx ? " active" : "");
+      b.type = "button";
+      const im = document.createElement("img");
+      im.src = item.url;
+      im.alt = `Memory ${i + 1}`;
+      im.loading = "lazy";
+      b.appendChild(im);
+      b.onclick = () => {
+        currentMomentIdx = i;
+        strip.querySelectorAll(".moment-thumb").forEach((el, idx) => el.classList.toggle("active", idx === i));
+        renderMoments();
+      };
+      strip.appendChild(b);
+    });
+  }
+}
+
+/* LIGHTBOX */
+function openLightbox(i) {
+  if (!photos.length || i < 0 || i >= photos.length) return;
+  lbIndex = i;
+  renderLightbox();
+  $("lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function renderLightbox() {
+  $("lbImg").src = photos[lbIndex].url;
+  $("lb-count").textContent = `${String(lbIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+}
+function lightboxMove(d) {
+  lbIndex = (lbIndex + d + photos.length) % photos.length;
+  renderLightbox();
+}
+function closeLightbox() {
+  $("lightbox").classList.remove("open");
+  document.body.style.overflow = "";
+}
+$("lightbox").addEventListener("click", e => { if (e.target === $("lightbox")) closeLightbox(); });
+
+/* KEYBOARD */
+document.addEventListener("keydown", e => {
+  if ($("lightbox").classList.contains("open")) {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") lightboxMove(1);
+    if (e.key === "ArrowLeft") lightboxMove(-1);
+    return;
+  }
+  const active = document.querySelector(".view.active")?.id;
+  if (active === "storybook") {
+    if (e.key === "ArrowRight") bookMove(1);
+    if (e.key === "ArrowLeft") bookMove(-1);
+  }
+  if (active === "gallery" && $("coverflowWrap").classList.contains("active")) {
+    if (e.key === "ArrowRight") cfMove(1);
+    if (e.key === "ArrowLeft") cfMove(-1);
+  }
+  if (active === "slideshow") {
+    if (e.key === "ArrowRight") slideMove(1);
+    if (e.key === "ArrowLeft") slideMove(-1);
+    if (e.key === " ") { e.preventDefault(); togglePlay(); }
+  }
+});
+
+/* LOAD PHOTOS FROM GITHUB */
+async function loadPhotos() {
+  try {
+    const r = await fetch(API, { headers: { "Accept": "application/vnd.github+json" } });
+    if (!r.ok) throw Error(`GitHub API returned ${r.status}. Confirm the repository is public and the branch is main.`);
+    const data = await r.json();
+    if (data.truncated) throw Error("GitHub truncated the repository file list. The repository is too large for a single recursive scan.");
+
+    photos = (data.tree || [])
+      .filter(x => x.type === "blob" && imgExt.test(x.path) && x.size < 100 * 1024 * 1024)
+      .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: "base" }))
+      .map(x => ({ path: x.path, url: rawUrl(x.path) }));
+
+    if (!photos.length) {
+      setStatus("No image files were found in the public repository.");
+      return;
+    }
+
+    const cover = new Image();
+    cover.onload = () => $("homeBg").classList.add("loaded");
+    cover.src = photos[0].url;
+    $("homeBg").style.backgroundImage = `url("${cover.src}")`;
+
+    const frag = document.createDocumentFragment();
+    photos.forEach((p, i) => frag.appendChild(addGalleryCard(p, i)));
+    $("galleryGrid").appendChild(frag);
+
+    moments = photos.filter((p, i) => i % Math.max(1, Math.floor(photos.length / 8)) === 0).slice(0, 8);
+    setStatus(`${photos.length} photographs discovered · loaded directly from GitHub`);
+
+    renderSpread();
+    buildCoverflow();
+    renderSlide();
+    renderMoments();
+    revealGallery();
+  } catch (e) {
+    setStatus(e.message);
+    console.error(e);
+  }
+}
+
+window.addEventListener("load", () => setTimeout(() => $("intro").classList.add("hide"), 1300));
+window.addEventListener("resize", renderCoverflow);
+
+/* AMBIENT GOLD PARTICLES */
+(() => {
+  const c = $("dust"), x = c.getContext("2d");
+  let w, h, d = [];
+  function size() {
+    w = c.width = innerWidth * devicePixelRatio;
+    h = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + "px";
+    c.style.height = innerHeight + "px";
+    d = Array.from({ length: Math.min(65, Math.floor(innerWidth / 18)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: (.5 + Math.random()) * devicePixelRatio,
+      s: (.1 + Math.random() * .25) * devicePixelRatio,
+      a: .15 + Math.random() * .35
+    }));
+  }
+  function frame() {
+    x.clearRect(0, 0, w, h);
+    d.forEach(p => {
+      p.y -= p.s;
+      if (p.y < 0) { p.y = h; p.x = Math.random() * w; }
+      x.beginPath();
+      x.arc(p.x, p.y, p.r, 0, 7);
+      x.fillStyle = `rgba(201,166,111,${p.a})`;
+      x.fill();
+    });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(frame);
+  }
+  addEventListener("resize", size);
+  size();
+  frame();
+})();
+
+loadPhotos();
+</script>
+</body>
+</html>
